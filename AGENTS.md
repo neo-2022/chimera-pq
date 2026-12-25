@@ -35,6 +35,16 @@ read it first; the stricter rule wins.
 - CHIMERA is a symmetric WEAVE mesh node. Do not describe the product as a VPN
   or proxy normal path.
 
+## Shared Rust performance engineering
+
+When a task involves Rust implementation, review, profiling, benchmarking, toolchain updates or performance work:
+
+- Load the common `rust-performance-engineering` Skill.
+- If the system Skill Registry has not assigned it yet, read the single canonical source in AWP: https://github.com/neo-2022/Agent-Workspace-Platform/blob/main/skills/rust-performance-engineering/SKILL.md. Do not fork or duplicate its contents in this repository.
+- Preserve this workspace's exact `rust-toolchain.toml` pin and MSRV unless a separate toolchain-upgrade change is explicitly reviewed and passes the complete CI/ship-readiness gates.
+- This workspace sets `unsafe_code = "forbid"`. That stricter rule is absolute: do not introduce unsafe blocks, inline assembly, unsafe SIMD intrinsics, raw-pointer operations or unsafe trait implementations, even when a benchmark suggests a speedup.
+- Performance changes must use the existing CHIMERA lifecycle, session/process guards and ship-readiness evidence. Lab or microbenchmark gains are not live-stand proof.
+
 ## Serious Work
 
 For non-trivial CHIMERA work, follow the AI Architect lifecycle in
