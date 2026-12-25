@@ -41,7 +41,7 @@ When a task involves Rust implementation, review, profiling, benchmarking, toolc
 
 - Load the common `rust-performance-engineering` Skill.
 - If the system Skill Registry has not assigned it yet, read the single canonical source in AWP: https://github.com/neo-2022/Agent-Workspace-Platform/blob/main/skills/rust-performance-engineering/SKILL.md. Do not fork or duplicate its contents in this repository.
-- Preserve this workspace's exact `rust-toolchain.toml` pin and MSRV unless a separate toolchain-upgrade change is explicitly reviewed and passes the complete CI/ship-readiness gates.
+- Enforce the platform-wide latest-stable policy in this workspace: root `rust-toolchain.toml`, `Cargo.toml` (`rust-version`), CI and release workflow must all select the current stable Rust; do not retain or reintroduce a stale numeric pin. Toolchain/MSRV changes are a coordinated transaction and must pass the complete CI/ship-readiness gates. The active upgrade is tracked separately in the dedicated toolchain PR.
 - This workspace sets `unsafe_code = "forbid"`. That stricter rule is absolute: do not introduce unsafe blocks, inline assembly, unsafe SIMD intrinsics, raw-pointer operations or unsafe trait implementations, even when a benchmark suggests a speedup.
 - Performance changes must use the existing CHIMERA lifecycle, session/process guards and ship-readiness evidence. Lab or microbenchmark gains are not live-stand proof.
 
